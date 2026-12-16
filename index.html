@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>红途中国 · 追寻红色足迹 传承革命精神</title>
+  <meta name="description" content="红途中国是面向大众的红色文旅公益科普平台，提供红色景点查询、推荐线路、红色故事、真实资讯与景点线索推荐服务。">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/upgrade.css">
+  <style>
+    .music-fab { position: fixed; right: 28px; bottom: 92px; z-index: 1200; width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(228,211,168,.85); background: linear-gradient(135deg,#c0392b,#8f1f1f); color: #f3e6c8; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 20px rgba(122,24,24,.35); transition: transform .25s ease, box-shadow .25s ease; }
+    .music-fab:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 10px 24px rgba(122,24,24,.45); }
+    .music-fab .music-note { font-size: 22px; line-height: 1; display: inline-block; }
+    .music-fab.playing .music-note { animation: musicSpin 4s linear infinite; }
+    .music-fab::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(200,162,75,.55); opacity: 0; pointer-events: none; }
+    .music-fab.playing::after { animation: musicPulse 2s ease-out infinite; }
+    @keyframes musicSpin { to { transform: rotate(360deg); } }
+    @keyframes musicPulse { 0% { transform: scale(.92); opacity: .7; } 100% { transform: scale(1.38); opacity: 0; } }
+    @media (max-width: 768px) { .music-fab { right: 18px; bottom: 76px; width: 42px; height: 42px; } .music-fab .music-note { font-size: 19px; } }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部信息条 -->
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar-left">追寻红色足迹 · 传承革命精神</span>
+      <div class="topbar-right">
+        <span>红色文旅</span>
+        <span class="dot">|</span>
+        <a href="stories.html">红色故事</a>
+        <span class="dot">|</span>
+        <a href="about.html#feedback">线索与反馈</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主导航 -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="红途中国首页">
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="5" y="5" width="3" height="38" rx="1.5" fill="#8f1f1f"/>
+          <path d="M9 8h27l-5.5 7 5.5 7H9z" fill="#b02a2a"/>
+          <path d="M18.5 12.6l1.7 3.4 3.7.5-2.7 2.6.6 3.7-3.3-1.8-3.3 1.8.6-3.7-2.7-2.6 3.7-.5z" fill="#e4d3a8"/>
+        </svg>
+        <span class="logo-text">红途中国<small>HONG TU CHINA</small></span>
+      </a>
+
+      <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-menu">
+<li><a href="index.html">首页</a></li>
+        <li class="has-dropdown">
+          <a href="spots.html">红色景点</a>
+          <div class="dropdown">
+            <a href="spots.html">全部景点</a>
+            <a href="spots.html?region=华北">华北地区</a>
+            <a href="spots.html?region=东北">东北地区</a>
+            <a href="spots.html?region=华东">华东地区</a>
+            <a href="spots.html?region=华中">华中地区</a>
+            <a href="spots.html?region=华南">华南地区</a>
+            <a href="spots.html?region=西南">西南地区</a>
+            <a href="spots.html?region=西北">西北地区</a>
+          </div>
+        </li>
+        <li><a href="stories.html">红色故事</a></li>
+        <li><a href="culture.html">红色文化</a></li>
+        <li><a href="routes.html">推荐线路</a></li>
+        <li><a href="news.html">文旅资讯</a></li>
+        <li><a href="about.html">关于我们</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner 轮播（4 张真实景点图 · 国风居中大标题 · Ken Burns 缓推） -->
+    <section class="hero">
+      <div class="carousel" id="carousel">
+        <div class="slides">
+          <div class="slide active" style="--c1:#1a1208;--c2:#5a3a14;">
+            <img class="slide-img" src="images/banner/banner5.jpg" alt="嘉兴南湖红船">
+            <div class="slide-mask"></div>
+            <div class="container hero-inner">
+              <div class="hero-seal">初心</div>
+              <p class="hero-en">THE FIRST RED BOAT</p>
+              <h1>红船启航</h1>
+              <div class="hero-line"></div>
+              <p class="hero-sub">嘉兴南湖 · 中共一大</p>
+              <p class="hero-desc">1921年，中共一大在南湖红船上闭幕，中国革命的航船从此扬帆起航。</p>
+              <div class="hero-actions">
+                <a href="detail.html?id=6" class="btn btn-gold">了解南湖红船</a>
+                <a href="stories.html" class="btn btn-light">阅读红色故事</a>
+              </div>
+            </div>
+          </div>
+          <div class="slide" style="--c1:#2a1410;--c2:#7a3326;">
+            <img class="slide-img" src="images/banner/banner2.jpg" alt="井冈山黄洋界">
+            <div class="slide-mask"></div>
+            <div class="container hero-inner">
+              <div class="hero-seal">星火</div>
+              <p class="hero-en">THE CRADLE OF REVOLUTION</p>
+              <h1>星火燎原</h1>
+              <div class="hero-line"></div>
+              <p class="hero-sub">井冈山 · 中国革命的摇篮</p>
+              <p class="hero-desc">黄洋界上炮声隆，“农村包围城市”的道路从这里开辟，星星之火终成燎原之势。</p>
+              <div class="hero-actions">
+                <a href="detail.html?id=8" class="btn btn-gold">了解井冈山</a>
+                <a href="routes.html" class="btn btn-light">查看推荐线路</a>
+              </div>
+            </div>
+          </div>
+          <div class="slide" style="--c1:#141a2a;--c2:#2f4a7a;">
+            <img class="slide-img" src="images/banner/banner4.jpg" alt="遵义会议会址">
+            <div class="slide-mask"></div>
+            <div class="container hero-inner">
+              <div class="hero-seal">转折</div>
+              <p class="hero-en">A GREAT TURNING POINT</p>
+              <h1>伟大转折</h1>
+              <div class="hero-line"></div>
+              <p class="hero-sub">贵州遵义 · 生死攸关的转折点</p>
+              <p class="hero-desc">1935年遵义会议在危急关头挽救了党、挽救了红军、挽救了中国革命。</p>
+              <div class="hero-actions">
+                <a href="detail.html?id=18" class="btn btn-gold">了解遵义会议</a>
+                <a href="stories.html" class="btn btn-light">阅读长征故事</a>
+              </div>
+            </div>
+          </div>
+          <div class="slide" style="--c1:#2a1a08;--c2:#8a5a1e;">
+            <img class="slide-img" src="images/banner/banner1.jpg" alt="延安宝塔山">
+            <div class="slide-mask"></div>
+            <div class="container hero-inner">
+              <div class="hero-seal">传承</div>
+              <p class="hero-en">THE YAN'AN SPIRIT</p>
+              <h1>延安灯塔</h1>
+              <div class="hero-line"></div>
+              <p class="hero-sub">陕西延安 · 革命圣地</p>
+              <p class="hero-desc">延安十三年，自力更生、艰苦奋斗的精神，如灯塔般照亮后来者的道路。</p>
+              <div class="hero-actions">
+                <a href="detail.html?id=21" class="btn btn-gold">了解延安</a>
+                <a href="culture.html" class="btn btn-light">学习红色文化</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="car-arrow prev" aria-label="上一张">&#10094;</button>
+        <button class="car-arrow next" aria-label="下一张">&#10095;</button>
+        <div class="car-dots"></div>
+        <button type="button" class="scroll-hint" aria-label="向下滚动查看更多">
+          <span class="mouse"></span>
+          <span>向下滚动</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 核心业务 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">CORE CONTENT</span>
+          <h2>核心内容</h2>
+          <p>围绕“查景点、看线路、读故事、提线索”，打造公益红色文旅信息平台。</p>
+        </div>
+        <div class="biz-grid">
+          <a href="spots.html" class="biz-card reveal">
+            <div class="biz-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <h3>红色景点</h3>
+            <p>覆盖全国七大区域经典景区，按历史时期与主题精准筛选，详情可跳转百度查阅资料。</p>
+            <span class="more">立即探索 →</span>
+          </a>
+          <a href="routes.html" class="biz-card reveal">
+            <div class="biz-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+            </div>
+            <h3>推荐线路</h3>
+            <p>按主题整理的公益推荐行程，亮点清晰、逐日展开，出行前请以官方信息为准。</p>
+            <span class="more">查看线路 →</span>
+          </a>
+          <a href="culture.html" class="biz-card reveal">
+            <div class="biz-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>红色文化</h3>
+            <p>历史时间线、精神谱系与红色故事，系统学习党史知识。</p>
+            <span class="more">开始学习 →</span>
+          </a>
+          <a href="stories.html" class="biz-card reveal">
+            <div class="biz-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h7"/></svg>
+            </div>
+            <h3>红色故事</h3>
+            <p>革命先辈的感人瞬间与历史细节，让红色精神可感、可知、可学。</p>
+            <span class="more">阅读故事 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能介绍 -->
+    <section class="section bg-paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">SERVICE FEATURES</span>
+          <h2>平台功能介绍</h2>
+          <p>用数字化手段整理红色资源、传播红色文化，所有内容均为公益科普用途。</p>
+        </div>
+
+        <div class="feature-row reveal">
+          <div class="feature-media"><span class="fm-emoji">🧭</span><span class="fm-badge">景点查询</span></div>
+          <div class="feature-text">
+            <span class="num">01 / SEARCH</span>
+            <h3>多维筛选，快速找到红色地标</h3>
+            <p>按地区、历史时期、主题类型筛选全国经典景区，点击卡片进入详情页，查看历史背景与主要看点。</p>
+            <ul class="feature-list">
+              <li><span class="tick">✓</span>七大区域、五个历史时期、九类主题组合筛选</li>
+              <li><span class="tick">✓</span>景点详情页附百度搜索入口，延伸查阅权威资料</li>
+              <li><span class="tick">✓</span>支持 URL 参数直达，导航下拉可按地区跳转</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feature-row reverse reveal">
+          <div class="feature-media"><span class="fm-emoji">📖</span><span class="fm-badge">红色故事</span></div>
+          <div class="feature-text">
+            <span class="num">02 / STORIES</span>
+            <h3>在故事中读懂历史，在时间线中理清脉络</h3>
+            <p>精选红船启航、井冈山斗争、长征转折、延安十三年等关键事件，配合历史时间线与精神谱系。</p>
+            <ul class="feature-list">
+              <li><span class="tick">✓</span>八个代表性红色故事，点击卡片展开全文</li>
+              <li><span class="tick">✓</span>1921—1953 重大历史事件时间线</li>
+              <li><span class="tick">✓</span>红船、井冈山、长征、延安等六种精神解读</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feature-row reveal">
+          <div class="feature-media"><span class="fm-emoji">📰</span><span class="fm-badge">真实资讯</span></div>
+          <div class="feature-text">
+            <span class="num">03 / NEWS</span>
+            <h3>聚合权威报道，一键跳转原文</h3>
+            <p>文旅资讯来自人民网、新华网等公开报道，点击标题或“阅读原文”即可在新窗口查看完整新闻。</p>
+            <ul class="feature-list">
+              <li><span class="tick">✓</span>政策资讯、景区动态、研学活动、红色故事分类</li>
+              <li><span class="tick">✓</span>关键词搜索与分页浏览</li>
+              <li><span class="tick">✓</span>所有新闻均标注来源与发布日期</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feature-row reverse reveal">
+          <div class="feature-media"><span class="fm-emoji">💡</span><span class="fm-badge">线索反馈</span></div>
+          <div class="feature-text">
+            <span class="num">04 / CONTRIBUTE</span>
+            <h3>共同完善红色景点资料库</h3>
+            <p>如果你知道尚未收录的红色景点，或发现页面内容有误，欢迎通过线索推荐表和内容反馈表告诉我们。</p>
+            <ul class="feature-list">
+              <li><span class="tick">✓</span>红色景点线索推荐：名称、地区、来源与推荐理由</li>
+              <li><span class="tick">✓</span>网站内容反馈：纠错、建议与功能需求</li>
+              <li><span class="tick">✓</span>表单带实时校验与提交成功反馈</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据展示 -->
+    <section class="stats-band">
+      <div class="container">
+        <div class="stats-grid" id="statsGrid"></div>
+        <p class="stats-note">* 以上数据非官方统计，仅用于展示数据可视化效果。</p>
+        <div class="chart-row">
+          <div class="chart-card">
+            <h4>近五年红色旅游接待人次（亿人次）</h4>
+            <div id="lineChart" class="chart-box"></div>
+          </div>
+          <div class="chart-card">
+            <h4>热门地区红色景点数量 TOP6</h4>
+            <div id="barChart" class="chart-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精选景点 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">HOT SPOTS</span>
+          <h2>精选红色景点</h2>
+          <p>从建党起点到长征胜利，从抗战烽火到建国伟业，走进那些改变中国命运的地方。</p>
+        </div>
+        <div class="spot-grid" id="featuredSpots"></div>
+        <div class="text-center mt-40">
+          <a href="spots.html" class="btn btn-outline">查看全部景点</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 文旅资讯 -->
+    <section class="section bg-paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">NEWS</span>
+          <h2>文旅资讯</h2>
+          <p>精选权威媒体公开报道，点击可跳转新闻原文。</p>
+        </div>
+        <div class="news-grid" id="featuredNews"></div>
+        <div class="text-center mt-40">
+          <a href="news.html" class="btn btn-outline">更多资讯</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h3>发现值得推荐的红色景点？</h3>
+            <p>欢迎填写“红色景点线索推荐表”，和我们一起完善红色文旅资料库。</p>
+          </div>
+          <a href="about.html#feedback" class="btn btn-gold">推荐景点线索</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="5" y="5" width="3" height="38" rx="1.5" fill="#e4d3a8"/>
+              <path d="M9 8h27l-5.5 7 5.5 7H9z" fill="#c8a24b"/>
+              <path d="M18.5 12.6l1.7 3.4 3.7.5-2.7 2.6.6 3.7-3.3-1.8-3.3 1.8.6-3.7-2.7-2.6 3.7-.5z" fill="#7a1818"/>
+            </svg>
+            <span class="logo-text">红途中国<small>HONG TU CHINA</small></span>
+          </a>
+          <p>追寻红色足迹，传承革命精神。红途中国致力于红色旅游资源整理、红色故事传播与红色文化科普，让红色基因代代相传。</p>
+        </div>
+        <div class="footer-col">
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="spots.html">红色景点</a></li>
+            <li><a href="routes.html">推荐线路</a></li>
+            <li><a href="culture.html">红色文化</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>内容服务</h4>
+          <ul>
+            <li><a href="stories.html">红色故事</a></li>
+            <li><a href="news.html">文旅资讯</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="about.html#feedback">线索与反馈</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-bottom">
+        © <span data-year></span> 红途中国 HONG TU CHINA · 故事依据公开历史资料整理<br>
+        景点开放时间、门票及交通等信息以各景区官方公告为准
+      </div>
+    </div>
+    <div class="footer-sign">25级数据科学与大数据技术2班 · 帅晓芳</div>
+  </footer>
+
+  <button class="back-top" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <button class="music-fab" id="musicFab" aria-label="播放背景音乐" title="播放背景音乐">
+    <span class="music-note">♪</span>
+  </button>
+  <audio id="bgMusic" src="media/audio/red-theme.mp3" loop preload="none"></audio>
+
+  <script src="js/data.js"></script>
+  <script src="js/lib/echarts.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

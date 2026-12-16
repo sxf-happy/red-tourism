@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>红色景点 · 红途中国</title>
+  <meta name="description" content="按地区、历史时期和主题类型筛选全国红色旅游经典景区，查看景点历史背景、主要看点并跳转百度查阅更多资料。">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/spots.css">
+  <link rel="stylesheet" href="css/upgrade.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar-left">追寻红色足迹 · 传承革命精神</span>
+      <div class="topbar-right">
+        <span>红色文旅</span>
+        <span class="dot">|</span>
+        <a href="stories.html">红色故事</a>
+        <span class="dot">|</span>
+        <a href="about.html#feedback">线索与反馈</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="红途中国首页">
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="5" y="5" width="3" height="38" rx="1.5" fill="#8f1f1f"/>
+          <path d="M9 8h27l-5.5 7 5.5 7H9z" fill="#b02a2a"/>
+          <path d="M18.5 12.6l1.7 3.4 3.7.5-2.7 2.6.6 3.7-3.3-1.8-3.3 1.8.6-3.7-2.7-2.6 3.7-.5z" fill="#e4d3a8"/>
+        </svg>
+        <span class="logo-text">红途中国<small>HONG TU CHINA</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+<li><a href="index.html">首页</a></li>
+        <li class="has-dropdown">
+          <a href="spots.html">红色景点</a>
+          <div class="dropdown">
+            <a href="spots.html">全部景点</a>
+            <a href="spots.html?region=华北">华北地区</a>
+            <a href="spots.html?region=东北">东北地区</a>
+            <a href="spots.html?region=华东">华东地区</a>
+            <a href="spots.html?region=华中">华中地区</a>
+            <a href="spots.html?region=华南">华南地区</a>
+            <a href="spots.html?region=西南">西南地区</a>
+            <a href="spots.html?region=西北">西北地区</a>
+          </div>
+        </li>
+        <li><a href="stories.html">红色故事</a></li>
+        <li><a href="culture.html">红色文化</a></li>
+        <li><a href="routes.html">推荐线路</a></li>
+        <li><a href="news.html">文旅资讯</a></li>
+        <li><a href="about.html">关于我们</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首页</a><span class="sep">/</span>红色景点</div>
+        <h1>红色景点</h1>
+        <p>覆盖全国七大区域的红色旅游经典景区，按历史时期与主题类型快速找到心仪的红色地标，点击卡片查看详细介绍。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- 筛选面板 -->
+        <div class="filter-panel reveal">
+          <div class="filter-row" data-group="region">
+            <span class="filter-label">地区</span>
+            <div class="filter-options">
+              <button class="active" data-value="全部">全部</button>
+              <button data-value="华北">华北</button>
+              <button data-value="东北">东北</button>
+              <button data-value="华东">华东</button>
+              <button data-value="华中">华中</button>
+              <button data-value="华南">华南</button>
+              <button data-value="西南">西南</button>
+              <button data-value="西北">西北</button>
+            </div>
+          </div>
+          <div class="filter-row" data-group="period">
+            <span class="filter-label">历史时期</span>
+            <div class="filter-options">
+              <button class="active" data-value="全部">全部</button>
+              <button data-value="建党初期">建党初期</button>
+              <button data-value="土地革命与长征">土地革命与长征</button>
+              <button data-value="抗日战争">抗日战争</button>
+              <button data-value="解放战争">解放战争</button>
+              <button data-value="新中国建设">新中国建设</button>
+            </div>
+          </div>
+          <div class="filter-row" data-group="type">
+            <span class="filter-label">主题类型</span>
+            <div class="filter-options">
+              <button class="active" data-value="全部">全部</button>
+              <button data-value="会议会址">会议会址</button>
+              <button data-value="战役遗址">战役遗址</button>
+              <button data-value="革命根据地">革命根据地</button>
+              <button data-value="纪念馆">纪念馆</button>
+              <button data-value="伟人故里">伟人故里</button>
+              <button data-value="精神地标">精神地标</button>
+              <button data-value="国家象征">国家象征</button>
+              <button data-value="英雄纪念">英雄纪念</button>
+              <button data-value="历史遗址">历史遗址</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="filter-result" id="resultCount"></p>
+
+        <!-- 景点网格 -->
+        <div class="spot-grid" id="spotGrid"></div>
+
+        <!-- 分页 -->
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h3>知道更多值得收录的红色景点？</h3>
+            <p>欢迎通过线索推荐表提交景点名称、所在地区与推荐理由，我们会持续补充完善。</p>
+          </div>
+          <a href="about.html#feedback" class="btn btn-gold">推荐景点线索</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="5" y="5" width="3" height="38" rx="1.5" fill="#e4d3a8"/>
+              <path d="M9 8h27l-5.5 7 5.5 7H9z" fill="#c8a24b"/>
+              <path d="M18.5 12.6l1.7 3.4 3.7.5-2.7 2.6.6 3.7-3.3-1.8-3.3 1.8.6-3.7-2.7-2.6 3.7-.5z" fill="#7a1818"/>
+            </svg>
+            <span class="logo-text">红途中国<small>HONG TU CHINA</small></span>
+          </a>
+          <p>追寻红色足迹，传承革命精神。红途中国致力于红色旅游资源整理、红色故事传播与红色文化科普，让红色基因代代相传。</p>
+        </div>
+        <div class="footer-col">
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="spots.html">红色景点</a></li>
+            <li><a href="routes.html">推荐线路</a></li>
+            <li><a href="culture.html">红色文化</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>内容服务</h4>
+          <ul>
+            <li><a href="stories.html">红色故事</a></li>
+            <li><a href="news.html">文旅资讯</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="about.html#feedback">线索与反馈</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-bottom">
+        © <span data-year></span> 红途中国 HONG TU CHINA · 故事依据公开历史资料整理<br>
+        景点开放时间、门票及交通等信息以各景区官方公告为准
+      </div>
+    </div>
+    <div class="footer-sign">25级数据科学与大数据技术2班 · 帅晓芳</div>
+  </footer>
+
+  <button class="back-top" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/filter.js"></script>
+</body>
+</html>

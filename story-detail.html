@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>红色故事详情 · 红途中国</title>
+  <meta name="description" content="红色故事完整内容，依据公开历史资料整理。">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/upgrade.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar-left">追寻红色足迹 · 传承革命精神</span>
+      <div class="topbar-right">
+        <span>红色文旅</span>
+        <span class="dot">|</span>
+        <a href="stories.html">红色故事</a>
+        <span class="dot">|</span>
+        <a href="about.html#feedback">线索与反馈</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html" aria-label="红途中国首页">
+        <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="5" y="5" width="3" height="38" rx="1.5" fill="#8f1f1f"/>
+          <path d="M9 8h27l-5.5 7 5.5 7H9z" fill="#b02a2a"/>
+          <path d="M18.5 12.6l1.7 3.4 3.7.5-2.7 2.6.6 3.7-3.3-1.8-3.3 1.8.6-3.7-2.7-2.6 3.7-.5z" fill="#e4d3a8"/>
+        </svg>
+        <span class="logo-text">红途中国<small>HONG TU CHINA</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu">
+<li><a href="index.html">首页</a></li>
+        <li class="has-dropdown">
+          <a href="spots.html">红色景点</a>
+          <div class="dropdown">
+            <a href="spots.html">全部景点</a>
+            <a href="spots.html?region=华北">华北地区</a>
+            <a href="spots.html?region=东北">东北地区</a>
+            <a href="spots.html?region=华东">华东地区</a>
+            <a href="spots.html?region=华中">华中地区</a>
+            <a href="spots.html?region=华南">华南地区</a>
+            <a href="spots.html?region=西南">西南地区</a>
+            <a href="spots.html?region=西北">西北地区</a>
+          </div>
+        </li>
+        <li><a href="stories.html" class="active">红色故事</a></li>
+        <li><a href="culture.html">红色文化</a></li>
+        <li><a href="routes.html">推荐线路</a></li>
+        <li><a href="news.html">文旅资讯</a></li>
+        <li><a href="about.html">关于我们</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="detail-hero" id="detailHero">
+      <div class="detail-hero-img" id="detailHeroImg"></div>
+      <div class="detail-hero-mask"></div>
+      <div class="container detail-hero-inner">
+        <div class="breadcrumb"><a href="index.html">首页</a><span class="sep">/</span><a href="stories.html">红色故事</a><span class="sep">/</span><span id="crumbName">故事详情</span></div>
+        <h1 id="dTitle">加载中…</h1>
+        <div class="detail-meta" id="dMeta"></div>
+        <div class="detail-tags" id="dTags"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container detail-layout">
+        <article class="detail-main">
+          <h2 class="detail-h2">故事正文</h2>
+          <div class="story-body" id="dBody"></div>
+
+          <div class="baidu-box">
+            <div class="baidu-box-text">
+              <h3>想查阅更多权威史料？</h3>
+              <p>可前往百度搜索该事件或人物的权威资料，故事内容依据公开党史资料整理，仅供课程学习参考。</p>
+            </div>
+            <div class="baidu-actions">
+              <a class="btn btn-primary" id="baiduSearch" href="#" target="_blank" rel="noopener noreferrer">在百度搜索相关史料</a>
+            </div>
+          </div>
+
+          <div class="detail-back">
+            <a href="stories.html" class="btn btn-outline">← 返回故事列表</a>
+            <a href="culture.html" class="btn btn-ghost">学习相关红色文化</a>
+          </div>
+        </article>
+
+        <aside class="detail-side">
+          <div class="side-card">
+            <h3>故事信息</h3>
+            <ul class="info-list" id="dInfo"></ul>
+          </div>
+          <div class="side-card">
+            <h3>更多红色故事</h3>
+            <div class="related-list" id="relatedList"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">
+            <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="5" y="5" width="3" height="38" rx="1.5" fill="#e4d3a8"/>
+              <path d="M9 8h27l-5.5 7 5.5 7H9z" fill="#c8a24b"/>
+              <path d="M18.5 12.6l1.7 3.4 3.7.5-2.7 2.6.6 3.7-3.3-1.8-3.3 1.8.6-3.7-2.7-2.6 3.7-.5z" fill="#7a1818"/>
+            </svg>
+            <span class="logo-text">红途中国<small>HONG TU CHINA</small></span>
+          </a>
+          <p>追寻红色足迹，传承革命精神。红途中国致力于红色旅游资源整理、红色故事传播与红色文化科普，让红色基因代代相传。</p>
+        </div>
+        <div class="footer-col">
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="spots.html">红色景点</a></li>
+            <li><a href="stories.html">红色故事</a></li>
+            <li><a href="culture.html">红色文化</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>内容服务</h4>
+          <ul>
+            <li><a href="routes.html">推荐线路</a></li>
+            <li><a href="news.html">文旅资讯</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="about.html#feedback">线索与反馈</a></li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="footer-bottom">
+        © <span data-year></span> 红途中国 HONG TU CHINA · 故事依据公开历史资料整理<br>
+        景点开放时间、门票及交通等信息以各景区官方公告为准
+      </div>
+    </div>
+    <div class="footer-sign">25级数据科学与大数据技术2班 · 帅晓芳</div>
+  </footer>
+
+  <button class="back-top" aria-label="返回顶部">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/story-detail.js"></script>
+</body>
+</html>
